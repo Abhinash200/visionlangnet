@@ -1,5 +1,5 @@
 
-# Image Captioning Project — Premium UI + Full Architecture
+# Image Captioning Project
 
 This project contains:
 
