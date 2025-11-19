@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VisionLangNet – Image Captioning AI</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🔥 Animated Background + Particles (must be here) -->
+<div class="animated-bg"></div>
+<div class="particle" style="left:10%; animation-delay:0s;"></div>
+<div class="particle" style="left:30%; animation-delay:1s;"></div>
+<div class="particle" style="left:50%; animation-delay:3s;"></div>
+<div class="particle" style="left:70%; animation-delay:2s;"></div>
+<div class="particle" style="left:85%; animation-delay:4s;"></div>
+
+<!-- MAIN APP -->
+<div class="app">
+
+    <!-- Navbar -->
+    <header class="navbar glass-nav">
+        <div class="nav-left">
+            <img src="assets/logo.png" alt="Logo" class="logo">
+            <span class="brand">VisionLangNet</span>
+        </div>
+        <div class="nav-right">
+            <button id="darkToggle" class="toggle-btn">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="fade-in">Image Captioning AI</h1>
+
+        <div class="hero-tags fade-in-delayed2">
+            <span>Deep Learning</span>
+            <span>Computer Vision</span>
+            <span>Natural Language</span>
+        </div>
+    </section>
+
+    <main class="main-grid">
+
+        <!-- Left Panel -->
+        <section class="left-panel">
+            <div class="card upload-card glass-card">
+                <h2>Upload Image</h2>
+                <p>Select an image or use one from the gallery.</p>
+
+                <div class="upload-box">
+                    <input type="file" id="fileInput" accept="image/*">
+                </div>
+
+                <div class="buttons-row">
+                    <button id="generateBtn" class="primary-btn">Generate Caption</button>
+                    <button id="downloadBtn" class="ghost-btn">Download Caption</button>
+                </div>
+
+                <div class="options">
+                    <label><input type="checkbox" id="top3Toggle"> Generate Top-3 Captions</label>
+                </div>
+
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <span>Analyzing image...</span>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="card gallery-card glass-card">
+                <h3>Sample Gallery</h3>
+
+                <div class="gallery">
+                    <img src="assets/sample1.jpg" class="sample-img" data-src="assets/sample1.jpg">
+                    <img src="assets/sample2.jpg" class="sample-img" data-src="assets/sample2.jpg">
+                    <img src="assets/sample3.jpg" class="sample-img" data-src="assets/sample3.jpg">
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel -->
+        <section class="right-panel">
+            <div class="card preview-card glass-card">
+                <div class="preview-wrapper">
+                    <img id="previewImage" src="" alt="Preview" class="preview-img">
+                    <canvas id="heatmapCanvas" class="heatmap"></canvas>
+                </div>
+                <div class="zoom-hint">Hover to zoom • Heatmap overlay appears when available</div>
+            </div>
+
+            <div class="card result-card glass-card">
+                <h2>Generated Caption</h2>
+                <p id="captionText" class="caption-text">Caption will appear here.</p>
+
+                <div class="confidence-row">
+                    <span>Confidence:</span>
+                    <div class="confidence-bar">
+                        <div id="confidenceFill" class="confidence-fill"></div>
+                    </div>
+                    <span id="confidenceValue">0%</span>
+                </div>
+
+                <div id="top3Container" class="top3 hidden">
+                    <h3>Top-3 Captions</h3>
+                    <ol id="top3List"></ol>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <section class="card arch-card glass-card fade-in">
+        <h2>Model Architecture</h2>
+        <ul>
+            <li>ResNet50 CNN Encoder extracts visual features.</li>
+            <li>NetVLAD aggregates descriptors.</li>
+            <li>LSTM Decoder generates captions.</li>
+        </ul>
+    </section>
+
+    <footer class="footer">
+        <span>© VisionLangNet</span>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
