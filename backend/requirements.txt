@@ -8,3 +8,4 @@ python-multipart
 Pillow
 numpy
 requests
+python-3.10.12
